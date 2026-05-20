@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Champion Clash Classroom</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Game header">
+        <div>
+          <p class="eyebrow">Turn-based battle simulator</p>
+          <h1>Champion Clash Classroom</h1>
+        </div>
+        <button class="icon-button" id="restartButton" type="button" title="Restart match" aria-label="Restart match">
+          &#8635;
+        </button>
+      </section>
+
+      <section class="screen roster-screen" id="rosterScreen" aria-labelledby="rosterTitle">
+        <div class="start-menu">
+          <div class="intro">
+            <p class="eyebrow">Start menu</p>
+            <h2 id="rosterTitle">Prepare for a lane duel.</h2>
+            <p>
+              Enter your summoner name, choose a modest champion sprite, then start a friendly lane battle.
+            </p>
+          </div>
+
+          <form class="player-setup" id="playerSetup">
+            <label for="playerName">Summoner name</label>
+            <input id="playerName" name="playerName" type="text" maxlength="18" value="Student" autocomplete="off" />
+            <div class="selected-readout">
+              <span>Selected champion</span>
+              <strong id="selectedChampionName">Lux</strong>
+            </div>
+            <button class="start-button" id="startButton" type="submit">Start Match</button>
+          </form>
+        </div>
+        <section class="how-to-play" aria-labelledby="howToPlayTitle">
+          <div>
+            <p class="eyebrow">How to play</p>
+            <h2 id="howToPlayTitle">Win the lane duel.</h2>
+          </div>
+          <ol>
+            <li>Enter your summoner name and choose one champion from the roster.</li>
+            <li>Use one move each turn. Attacks lower HP, while shields, dodges, healing, and guard moves help you survive.</li>
+            <li>Watch your energy. Stronger moves cost more, and energy refills after each round.</li>
+            <li>Reduce the opponent's HP to zero before your champion is defeated.</li>
+          </ol>
+        </section>
+        <div class="roster" id="roster"></div>
+      </section>
+
+      <section class="screen battle-screen hidden" id="battleScreen" aria-label="Battle arena">
+        <div class="scoreboard">
+          <div>
+            <span class="label">Round</span>
+            <strong id="roundNumber">1</strong>
+          </div>
+          <div>
+            <span class="label">Turn</span>
+            <strong id="turnOwner">Player</strong>
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <strong id="matchStatus">Ready</strong>
+          </div>
+        </div>
+
+        <div class="arena" id="arena">
+          <div class="rift-stage" aria-label="Summoner's Rift inspired battle field">
+            <div class="lane lane-top" aria-hidden="true"></div>
+            <div class="lane lane-mid" aria-hidden="true"></div>
+            <div class="river" aria-hidden="true"></div>
+            <div class="brush brush-left" aria-hidden="true"></div>
+            <div class="brush brush-right" aria-hidden="true"></div>
+            <div class="turret turret-blue" aria-hidden="true"></div>
+            <div class="turret turret-red" aria-hidden="true"></div>
+            <div class="battle-pad enemy-pad" aria-hidden="true"></div>
+            <div class="battle-pad player-pad" aria-hidden="true"></div>
+            <div class="projectile" id="projectile" aria-hidden="true"></div>
+            <div class="effect-burst" id="effectBurst" aria-hidden="true"></div>
+            <article class="fighter player-card" id="playerCard"></article>
+            <article class="fighter enemy-card" id="enemyCard"></article>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <section class="moves" aria-labelledby="movesTitle">
+            <div class="panel-heading">
+              <h2 id="movesTitle">Moves</h2>
+              <span id="energyReadout">Energy 0/0</span>
+            </div>
+            <div class="move-grid" id="moveGrid"></div>
+          </section>
+
+          <section class="battle-log" aria-labelledby="logTitle">
+            <div class="panel-heading">
+              <h2 id="logTitle">Battle log</h2>
+              <span id="resultBadge">In progress</span>
+            </div>
+            <ol id="battleLog"></ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="game-over hidden" id="gameOverMenu" aria-labelledby="gameOverTitle" role="dialog" aria-modal="true">
+        <div class="game-over-panel">
+          <p class="eyebrow">Match complete</p>
+          <h2 id="gameOverTitle">Victory</h2>
+          <p id="gameOverSummary">The lane duel is complete.</p>
+          <div class="game-over-actions">
+            <button class="start-button" id="rematchButton" type="button">Rematch</button>
+            <button class="secondary-button" id="changeChampionButton" type="button">Change Champion</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
